@@ -1,0 +1,16 @@
+name: Deploy to Main
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: main
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy
+        run: echo "Deployed commit ${{ github.sha }} to main environment"
